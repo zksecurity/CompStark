@@ -151,7 +151,7 @@ theorem listSize_le_johnson (S : Setup EF lookups) (ι : Type) [Fintype ι] [Dec
     have : (S.size : ℝ) * S.n < A * A := by nlinarith [mul_nonneg hNpos.le ha]
     exact_mod_cast this
   have hcount := Finset.card_mul_sq_sub_card_mul_le_of_inter_card_le Fs (agreeSet S δ words)
-    A S.n hnA (by rwa [Fintype.card_fin])
+    A S.n
     (fun p hp ↦ Nat.ceil_le.mpr (agreeSet_spec S δ words p (hmem p hp).2).1)
     (fun p hp q hq hpq ↦ card_inter_agreeSet_le S δ words p q (hmem p hp) (hmem q hq) hpq)
   rw [Fintype.card_fin] at hcount

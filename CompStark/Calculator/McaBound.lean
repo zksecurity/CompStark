@@ -180,7 +180,7 @@ theorem uniqueDecoding_holds : uniqueDecoding.Holds := by
     exact_mod_cast (show e * 2 ≤ N - k by omega)
   refine hmono.trans ((ProximityGap.mcaError_powers_le_of_exactPowerAgreement k domain M _
     ((M * N : ℕ) : ℝ) _ le_rfl fun U ↦ ?_).trans (le_of_eq ?_))
-  · obtain ⟨E, hE, hgood⟩ := ProximityGap.exists_exactPowerAgreement_unique domain U hk
+  · obtain ⟨E, hE, hgood⟩ := ProximityGap.exists_exactPowerAgreement_unique domain U
       (by rwa [Fintype.card_fin]) _ hδ'
     rw [Fintype.card_fin] at hE
     exact ⟨E, by exact_mod_cast hE, hgood⟩

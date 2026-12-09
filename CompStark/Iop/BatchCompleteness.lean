@@ -137,6 +137,7 @@ theorem inputsInCode_friSchedule (w : (m : ℕ) → Fin (2 ^ m) → 𝕂)
 
 end Setup
 
+set_option maxHeartbeats 400000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- The strategy from the claimed values on is accepted on every execution where the checks in the
 clear pass and every domain's batched DEEP word is a codeword on that domain. -/
@@ -198,6 +199,7 @@ theorem Prover.afterZeta_accepts {S : Setup EF withLookups} (p : Prover S)
   rw [hacc, Bool.and_true]
   exact @decide_eq_true _ (Classical.propDecidable _) hcheck
 
+set_option maxHeartbeats 400000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- **Completeness.** A batch prover's strategy is accepted on every execution where the checks in
 the clear pass on its terminals of the instances with lookups and its claimed values, and every

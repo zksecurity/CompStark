@@ -270,7 +270,7 @@ theorem hornerPoly_injective [IsDomain K] :
       · exact ⟨l', y', List.concat_eq_append⟩
     simp only [hornerPoly, List.map_append, List.map_singleton, hornerFirst_append_singleton]
       at h
-    have h0 := congrArg (coeff · 0) h
+    have h0 := congrArg (·.coeff 0) h
     simp only [coeff_add, coeff_C_zero, coeff_mul_X_zero, add_zero] at h0
     subst h0
     have hm := add_left_cancel h
@@ -331,7 +331,7 @@ theorem keyPoly_inj (W : ℕ) (k k' : ℕ × List F) (hk : k.2.length ≤ W) (hk
       coeff_eq_zero_of_degree_lt ((degree_hornerPoly_lt _).trans_le (by
         rw [List.length_map]; exact_mod_cast hkey)), zero_sub]
   have hb : k.1 = k'.1 := by
-    have := congrArg (coeff · W) h
+    have := congrArg (·.coeff W) h
     simp only [hcW k hk, hcW k' hk', neg_inj] at this
     exact hdistinct ((algebraMap F 𝕂).injective this)
   have hH : hornerPoly (k.2.map (algebraMap F 𝕂)) = hornerPoly (k'.2.map (algebraMap F 𝕂)) := by
