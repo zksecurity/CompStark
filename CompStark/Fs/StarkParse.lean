@@ -673,7 +673,9 @@ theorem smpList_eq {G : Primitives F Id} : ∀ (n : ℕ) (s : G.State),
       ((List.range n).map fun i => (G.sample (Fs.sampleStates G s i)).1, Fs.sampleStates G s n)
   | 0, _ => rfl
   | n + 1, s => by
-    rw [Fs.smpList, smpList_eq n, List.range_succ_eq_map, List.map_cons, List.map_map]
+    rw [Fs.smpList]
+    dsimp only
+    rw [smpList_eq n, List.range_succ_eq_map, List.map_cons, List.map_map]
     simp only [Function.comp_def, Fs.sampleStates_sample]
     rfl
 

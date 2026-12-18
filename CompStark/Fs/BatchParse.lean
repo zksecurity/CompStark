@@ -527,7 +527,7 @@ theorem terminalsElems_terminalsOf (S : Iop.Batch.Setup EF)
       ((List.finRange S.k).filter fun j ↦ decide (j ∈ S.lookupInstances)).map g := by
     rw [filterMap_id_eq _ (by rw [Array.length_toList, htsize]), ← filterMap_ite,
       ← List.filterMap_eq_flatMap_toList]
-    exact List.filterMap_congr fun j _ ↦ by rw [hget, hopt]
+    exact List.filterMap_congr rfl fun j _ ↦ by rw [hget, hopt]
   rw [Iop.Batch.Setup.terminalsElems, extsElems, hl, hr, hsort, List.flatMap_map, Fs.coeffs,
     List.flatMap_map]
   exact List.flatMap_congr fun j _ ↦ extElems_toSpec _

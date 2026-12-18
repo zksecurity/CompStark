@@ -123,7 +123,8 @@ theorem foldError_schedule_le (c : ℕ) (a : ℕ) (ha : 0 < a) (d logFinal : ℕ
     exact bot_le
   | fuel + 1, n, ω, heights, hn, hfuel, hfit, hg => by
     by_cases hfin : n ≤ logFinal
-    · rw [plonky3, ite_eq_left hfin, foldError]
+    · rw [plonky3.eq_def]; dsimp only
+      rw [ite_eq_left hfin, foldError]
       exact bot_le
     have hK : (0 : ℝ) < Fintype.card 𝕂 := by exact_mod_cast Fintype.card_pos
     have h1 := one_le_logArity ha (by omega) hfit
@@ -153,7 +154,8 @@ theorem foldError_schedule_le (c : ℕ) (a : ℕ) (ha : 0 < a) (d logFinal : ℕ
         obtain ⟨f, hf, rfl⟩ := List.mem_map.mp hx
         exact (hg f (List.mem_cons_of_mem _ hf)).1) hK]
       simp only [List.map_cons, List.sum_cons]
-    rw [plonky3, ite_eq_right hfin] at hg ⊢
+    rw [plonky3.eq_def] at hg ⊢; dsimp only at hg ⊢
+    rw [ite_eq_right hfin] at hg ⊢
     match heights, hfit, h1, h2, hg with
     | [], hfit, h1, h2, hg =>
       simp only [foldError, roundError] at hg ⊢

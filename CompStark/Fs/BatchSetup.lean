@@ -67,7 +67,7 @@ theorem preprocessedMats_keyInstances (S : Iop.Batch.Setup EF) (P : Fri.Params) 
       CompStark.Batch.preprocessedMats P S.instances := by
   unfold CompStark.Batch.preprocessedMats Iop.Batch.Setup.keyInstances Iop.Batch.Setup.instances
   rw [List.ofFn_eq_map, List.ofFn_eq_map, List.filterMap_map, List.filterMap_map]
-  refine List.filterMap_congr fun i _ ↦ ?_
+  refine List.filterMap_congr rfl fun i _ ↦ ?_
   simp only [Function.comp_apply]
   split
   · rfl

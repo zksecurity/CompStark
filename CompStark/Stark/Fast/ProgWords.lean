@@ -309,7 +309,9 @@ theorem tailBin_encode (f : UInt32 → UInt32 → UInt32) (g : F → F → F)
       rw [size_updR]; cases rb <;> simp only [ite_true, Bool.false_eq_true, ite_false] at hbi ⊢ <;>
         omega)
     rw [hra, hrb, pick_updR haA X Ea k G _ (Nat.le_refl _) (by omega),
-      pick_updR hbA X Eb k G _ (Nat.le_refl _) (by omega), hf, ← hG,
+      pick_updR hbA X Eb k G _ (Nat.le_refl _) (by omega)]
+    dsimp only
+    rw [hf, ← hG,
       CompPoly.CPolynomial.NTTFast.Packed.Native.write_encode _ _
         (by rw [size_encode_fields]; exact hs) (by rw [size_updR]; omega),
       set_updR X od k G (by omega), ih (k + 1) (by omega)]
@@ -416,7 +418,9 @@ theorem tailWord_encode (f : UInt32 → UInt32 → UInt32) (g : F → F → F)
     have hra := read_pick ra (updR X od k G) E (oa + k) hs hEs (by
       rw [size_updR]; cases ra <;> simp only [ite_true, Bool.false_eq_true, ite_false] at hai ⊢ <;>
         omega)
-    rw [hra, pick_updR haA X E k G _ (Nat.le_refl _) (by omega), hf, ← hG,
+    rw [hra, pick_updR haA X E k G _ (Nat.le_refl _) (by omega)]
+    dsimp only
+    rw [hf, ← hG,
       CompPoly.CPolynomial.NTTFast.Packed.Native.write_encode _ _
         (by rw [size_encode_fields]; exact hs) (by rw [size_updR]; omega),
       set_updR X od k G (by omega), ih (k + 1) (by omega)]

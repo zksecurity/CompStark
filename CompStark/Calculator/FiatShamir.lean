@@ -127,7 +127,8 @@ theorem foldErrorsLE_plonky3 (c : ℕ) (a : ℕ) (ha : 0 < a) (d logFinal : ℕ)
         exact hw
       · rw [foldWords_true] at hw
         exact hw
-    rw [plonky3, ite_eq_right hfin] at hg ⊢
+    rw [plonky3.eq_def] at hg ⊢; dsimp only at hg ⊢
+    rw [ite_eq_right hfin] at hg ⊢
     match heights, hfit, h1, h2, hg with
     | [], hfit, h1, h2, hg =>
       simp only [Schedule.folds] at hg ⊢

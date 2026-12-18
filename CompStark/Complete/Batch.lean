@@ -1041,7 +1041,7 @@ theorem honest_bRounds (hne : Is ≠ []) (hts : ts.length = Is.length)
         · dsimp only
           rw [← hC', bPrep_fst, zip_map_filterMap, List.map_filterMap]
           congr 1
-          refine List.filterMap_congr fun I _ ↦ ?_
+          refine List.filterMap_congr rfl fun I _ ↦ ?_
           cases prepLde P.logBlowup I.air I.logN <;> rfl
   · obtain ⟨C, hpc, rfl⟩ := hpermR r hr
     have hl : hasLookups Is = true := by

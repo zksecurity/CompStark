@@ -108,6 +108,7 @@ theorem grindFrom_eq [Mont32BaseField p] (D : Duplex F 24) (c : Challenger F 24)
   | 0, _ => rfl
   | fuel + 1, n => by
     rw [grindFrom, firstFrom]
+    dsimp only
     split
     · rfl
     · exact grindFrom_eq D c bits fuel (n + 1)
@@ -275,7 +276,9 @@ theorem grindBatch_eq (c : Challenger F 24) (bits b : Nat) :
   have hs' : (encode W').size < USize.size := by
     rw [size_encode_fields, hsz]; have := USize.le_size; omega
   have hw : witnessSlot c ≤ 24 := by unfold witnessSlot; split <;> omega
-  rw [grindBatch, baseGroup, Native.encodeFields_eq, copy_encode, h0,
+  rw [grindBatch]
+  dsimp only
+  rw [baseGroup, Native.encodeFields_eq, copy_encode, h0,
     writes_encode _ _ _ hw 8 (Nat.le_refl 8), e]
   refine find?_range_map _ _ 8 (8 * b) fun l hl8 ↦ ?_
   rw [word_encode _ _ hs' (by rw [hsz]; omega), passes]
@@ -319,7 +322,9 @@ theorem grindWaves_eq (c : Challenger F 24) (bits : Nat) :
       simp only [Array.toList_map, Array.toList_range, grindRange_eq c bits, Nat.mul_add,
         ← Nat.mul_assoc]
       rfl
-    rw [grindWaves, hw, List.findSome?_toArray, findSome?_ranges,
+    rw [grindWaves]
+    dsimp only
+    rw [hw, List.findSome?_toArray, findSome?_ranges,
       show 8192 * (fuel + 1) = 512 * 16 + 8192 * fuel by omega, firstFrom_add,
       show 8192 * wave + 512 * 16 = 8192 * (wave + 1) by omega]
     cases firstFrom (passes c bits) (512 * 16) (8192 * wave) with

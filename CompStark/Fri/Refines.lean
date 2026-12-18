@@ -223,8 +223,8 @@ theorem commitRounds_refines (hA : DomainsAddressable F EF) (h : Refines B) (P :
     have hpos : 0 < a.size := by rw [ha]; exact Nat.two_pow_pos s
     have hcm := h.commit (.cons (h.leaves (2 ^ la) hf ha24 hdvd hpos) .nil)
       (commitOk_leaves hA a s la hs ha hla)
-    rw [h.cap _ hcm]
     dsimp only
+    rw [h.cap _ hcm]
     refine RelM.bind_eq fun _ ↦ RelM.bind_eq fun w ↦ RelM.bind_eq fun beta ↦ ?_
     generalize hfB : B.fold la beta folded = fB
     generalize hfS : foldOnce la beta a = fS
