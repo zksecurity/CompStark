@@ -12,7 +12,7 @@ package CompStark where
 -- decodes, the Montgomery word kernels with batch inversions carrying unboxed products, and
 -- coordinate planes generic over fast extensions.
 require CompPoly from git "https://github.com/mitschabaude-bot/CompPoly.git" @
-    "cb20d8ad7c12e0d12a8f3da3803742a7995a5537"
+    "5295750741e5ef287919ecb1138d60fb4e9d54e3"
 
 -- ArkLib main with Johnson-regime mutual correlated agreement for power curves, lossy mutual
 -- correlated agreement, FRI on the interaction layer with its knowledge certificate on Plonky3's
@@ -23,18 +23,18 @@ require CompPoly from git "https://github.com/mitschabaude-bot/CompPoly.git" @
 -- unique-decoding range, and the fold lists of Plonky3's schedule, against VCVio with Merkle trees
 -- of injected payloads (branch `compstark` of the bot fork).
 require Arklib from git "https://github.com/mitschabaude-bot/ArkLib.git" @
-    "c08df3319348e6149989edbe139dfa91d4b819c9"
+    "3a9fde1517d732de94865e4f343803e354b53e68"
 
 -- VCVio with Merkle trees of injected payloads, caps and pruned multi-openings (branch
 -- `merkle-mixed` of the bot fork).
 require VCVio from git "https://github.com/mitschabaude-bot/VCVio.git" @
-    "4c89b1101598fb7b874b208ffd2c839cf94d636e"
+    "b2ad6287bbf1a3c7141d75ae1d0c0d8977f1fe28"
 
 require PolyFun from git "https://github.com/mitschabaude-bot/PolyFun.git" @
-    "940635f3b52a9cd2fa39dfc5f0e123a5aa2c8abb"
+    "419110da5c5f3a06a6cde1a17ade2489e71bc4e4"
 
 -- Mathlib as CompPoly pins it, last so that its dependencies take precedence over ArkLib's.
-require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.37.0"
+require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v4.38.0-rc2"
 
 @[default_target]
 lean_lib CompStark where

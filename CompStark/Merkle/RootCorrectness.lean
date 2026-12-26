@@ -467,7 +467,7 @@ theorem rootOfLeaves_encode [Poseidon2Field (FastField p)] [PackedPoseidon2 p] (
         · omega
         · split <;> omega
       obtain ⟨e, l1, l2⟩ := ih (step Q) hs.1 (by omega)
-      refine ⟨?_, l1, by rw [Function.iterate_succ_apply]; omega⟩
+      refine ⟨?_, by rw [Function.iterate_succ_apply]; exact l1, by rw [Function.iterate_succ_apply]; omega⟩
       rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ← e]
       congr 1
       dsimp only

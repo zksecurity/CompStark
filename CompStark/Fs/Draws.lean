@@ -182,11 +182,14 @@ theorem bounded_extDraw (bits : ℕ) (hs : extSamples (EF := EF) bits ≤ m * K)
     calc _ = Pr{let c ← $ᵗ (Coins F K m)}[(fun x ↦
           CanonicalNat.toNat (powExtEquiv x).1 % 2 ^ (b + 1) = 0 ∧ E (powExtEquiv x).2)
             fun j ↦ sampleAt c j] :=
-          prEvent_congr_iff _ fun c ↦ by
-            simp only [powExtEquiv_apply, powSample, extOf, Fin.val_zero, Fin.val_succ]
-            simp only [Nat.add_comm 1]
-      _ = Pr{let z ← $ᵗ (F × 𝕂)}[CanonicalNat.toNat z.1 % 2 ^ (b + 1) = 0 ∧ E z.2] :=
-          (prob_samples hd _).trans (SampleableType.prEvent_uniformSample_equiv powExtEquiv
+          by
+            simp only [bind_pure_comp]
+            exact prEvent_congr_iff _ fun c ↦ by
+              simp only [powExtEquiv_apply, powSample, extOf, Fin.val_zero, Fin.val_succ]
+              simp only [Nat.add_comm 1]
+      _ = Pr{let z ← $ᵗ (F × 𝕂)}[CanonicalNat.toNat z.1 % 2 ^ (b + 1) = 0 ∧ E z.2] := by
+          simp only [bind_pure_comp]
+          exact (prob_samples hd _).trans (SampleableType.prEvent_uniformSample_equiv powExtEquiv
             (fun z ↦ CanonicalNat.toNat z.1 % 2 ^ (b + 1) = 0 ∧ E z.2))
       _ ≤ _ := prob_pow_and_le (b + 1) E
 
@@ -220,6 +223,7 @@ noncomputable def queryLaw (top t : ℕ) (hb : 2 ^ top ∣ Nat.card F - 1) :
     let rev : Fin (2 ^ top) ↪ ℕ := ⟨fun y ↦ reverseBits y top, fun a b h ↦
       Fin.ext (reverseBits_injective a.isLt b.isLt h)⟩
     have h := prob_val_mod_mem_le top hb (C.map rev)
+    simp only [bind_pure_comp] at h
     rw [SampleableType.prEvent_uniformSample, Finset.card_map] at h
     refine le_of_eq_of_le ?_ h
     have hmem (x : F) :

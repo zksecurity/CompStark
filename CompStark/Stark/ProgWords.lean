@@ -171,7 +171,7 @@ theorem size_groupsBin (f : UInt32 → UInt32 → UInt32) (ea eb : ByteArray) (r
       (groupsBin f ea eb ra rb S hS hEa hEb n io ia ib out hout hd ha hb).size = S
   | 0, _, _, _, _, hout, _, _, _ => hout
   | n + 1, io, ia, ib, out, hout, hd, ha, hb => by
-    simp only [groupsBin]
+    rw [groupsBin]; dsimp only
     split <;> (try split) <;> exact size_groupsBin f ea eb ra rb S hS hEa hEb n _ _ _ _ _ _ _ _
 
 theorem size_groupsWord (f : UInt32 → UInt32 → UInt32) (ea : ByteArray) (ra : Bool) (c : UInt32)
@@ -179,7 +179,7 @@ theorem size_groupsWord (f : UInt32 → UInt32 → UInt32) (ea : ByteArray) (ra 
     ∀ n io ia out hout hd ha, (groupsWord f ea ra c S hS hEa n io ia out hout hd ha).size = S
   | 0, _, _, _, hout, _, _ => hout
   | n + 1, io, ia, out, hout, hd, ha => by
-    simp only [groupsWord]
+    rw [groupsWord]; dsimp only
     split <;> exact size_groupsWord f ea ra c S hS hEa n _ _ _ _ _ _
 
 theorem size_write (b : ByteArray) (i : Nat) (x : UInt32) : (write b i x).size = b.size :=

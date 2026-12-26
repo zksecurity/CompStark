@@ -132,6 +132,7 @@ most `|G| / 2 ^ b + 1 / p`: `sampleBits`' bias. -/
 theorem prob_val_mod_mem_le (b : Nat) (hb : 2 ^ b ∣ Nat.card F - 1) (G : Finset Nat) :
     Pr{let x ← $ᵗ F}[CanonicalNat.toNat x % 2 ^ b ∈ G] ≤ G.card / 2 ^ b + 1 / cardF F := by
   classical
+  simp only [bind_pure_comp]
   rw [SampleableType.prEvent_uniformSample, ← Nat.card_eq_fintype_card]
   calc ((Finset.univ.filter fun x : F ↦ CanonicalNat.toNat x % 2 ^ b ∈ G).card : ENNReal) /
         cardF F
